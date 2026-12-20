@@ -83,7 +83,7 @@ headers: {
 function envRequired(name: string): string {
 const value = Deno.env.get(name)?.trim() ?? '';
 if (!value) {
-throw new HttpError(503, `Missing required server configuration: ${name}`);
+throw new HttpError(400, `Invalid ${label} format.`);
 }
 return value;
 }
@@ -113,7 +113,7 @@ function getUserClient(bearerToken: string): SupabaseClient {
     auth: { autoRefreshToken: false, persistSession: false },
     global: {
       headers: {
-        Authorization: `Bearer ${bearerToken}`,
+      Authorization: \Bearer ${bearerToken}`,`
       },
     },
   });
@@ -173,7 +173,7 @@ return Math.round(Number(amountMajor) * 100);
 function assertRazorpayId(value: string, label: string): string {
 const trimmed = value.trim();
 if (!RZP_ID_RE.test(trimmed)) {
-throw new HttpError(400, Invalid ${label} format.);
+throw new HttpError(400, \Invalid ${label} format.`);`
 }
 return trimmed;
 }
@@ -184,10 +184,10 @@ method: 'GET' | 'POST' = 'GET',
 body?: unknown,
 ): Promise<T> {
 const { keyId, keySecret } = getRazorpayKeyPair();
-const res = await fetch(https://api.razorpay.com/v1/${path}, {
+const res = await fetch(\https://api.razorpay.com/v1/${path}⁠�`, {`
 method,
 headers: {
-Authorization: Basic ${btoa(${keyId}:${keySecret})},
+Authorization: 'Basic ' + btoa(\${keyId}:${keySecret}`),`
 'Content-Type': 'application/json',
 },
 ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
@@ -205,7 +205,7 @@ if (!res.ok) {
 const errObj = parsed.error as { description?: string } | undefined;
 throw new HttpError(
 res.status >= 400 && res.status < 500 ? 400 : 502,
-errObj?.description || Razorpay gateway request failed (${res.status}).,
+errObj?.description || `Razorpay gateway request failed (${res.status}).`,
 );
 }
 
@@ -274,7 +274,7 @@ const { data, error } = await adminDb
 .from('customer_order_tracking_events')
 .select('id')
 .eq('order_id', orderId)
-.ilike('note', %${marker}%)
+.ilike('note', \%${marker}%`)`
 .limit(1)
 .returns<Array<{ id: string }>>();
 
@@ -298,7 +298,7 @@ return;
 const { error } = await adminDb.from('customer_order_tracking_events').insert({
 order_id: orderId,
 status,
-note: dedupMarker ? ${note} ${dedupMarker} : note,
+note: dedupMarker ? \${note} ${dedupMarker}` : note,`
 });
 if (error) {
 console.warn('[razorpay-payment] Failed to write tracking event:', error.message);
