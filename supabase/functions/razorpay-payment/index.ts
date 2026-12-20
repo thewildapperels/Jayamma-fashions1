@@ -55,7 +55,7 @@ const headers: Record<string, string> = {
 Vary: 'Origin',
 };
 
-const requestOrigin = (req.headers.get('Origin') ?? '').trim().replace(//+$/, '');
+const requestOrigin = (req.headers.get('Origin') ?? '').trim().replace(/\/+$/, '');
 const allowedOrigins = getAllowedOrigins();
 
 if (requestOrigin && allowedOrigins.includes(requestOrigin)) {
