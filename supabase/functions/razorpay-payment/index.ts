@@ -83,7 +83,7 @@ headers: {
 function envRequired(name: string): string {
 const value = Deno.env.get(name)?.trim() ?? '';
 if (!value) {
-throw new HttpError(503, Missing required server configuration: ${name});
+throw new HttpError(503, `Missing required server configuration: ${name}`);
 }
 return value;
 }
