@@ -43,7 +43,7 @@ if (!raw) return [];
 
 return raw
 .split(',')
-.map((entry: string) => entry.trim().replace(//+$/, ''))
+.map((entry: string) => entry.trim().replace(/\/+$/, ''))
 .filter(Boolean);
 }
 
