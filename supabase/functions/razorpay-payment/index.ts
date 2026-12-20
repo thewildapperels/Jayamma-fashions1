@@ -109,10 +109,14 @@ auth: { autoRefreshToken: false, persistSession: false },
 }
 
 function getUserClient(bearerToken: string): SupabaseClient {
-return createClient(envRequired('SUPABASE_URL'), getSupabasePublicKey(), {
-auth: { autoRefreshToken: false, persistSession: false },
-global: { headers: { Authorization: Bearer ${bearerToken} } },
-});
+  return createClient(envRequired('SUPABASE_URL'), getSupabasePublicKey(), {
+    auth: { autoRefreshToken: false, persistSession: false },
+    global: {
+      headers: {
+        Authorization: `Bearer ${bearerToken}`,
+      },
+    },
+  });
 }
 
 const textEncoder = new TextEncoder();
