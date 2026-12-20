@@ -38,7 +38,9 @@ this.details = details;
 
 function getAllowedOrigins(): string[] {
 const raw: string = Deno.env.get('ALLOWED_ORIGINS')?.trim() ?? '';
+
 if (!raw) return [];
+
 return raw
 .split(',')
 .map((entry: string) => entry.trim().replace(//+$/, ''))
